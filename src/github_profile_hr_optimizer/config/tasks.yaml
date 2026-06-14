@@ -1,0 +1,47 @@
+---
+analyze_github_profile:
+  description: "Comprehensively analyze the GitHub profile at https://github.com/{github_username}
+    by scraping the public profile page and key repositories from an HR and recruitment
+    perspective. Evaluate the following key areas:\n\n1. **Profile Completeness**:
+    Profile photo, bio, location, contact information, pinned repositories\n2. **Repository
+    Quality**: Code organization, documentation, README files, commit history consistency
+    \ \n3. **Technical Skills Demonstration**: Programming languages, frameworks,
+    project complexity and variety\n4. **Professional Indicators**: Contribution patterns,
+    collaboration evidence, issue management, pull request quality\n5. **Project Portfolio**:
+    Diversity of projects, real-world applicability, deployment evidence\n6. **Code
+    Quality Indicators**: Consistent coding style, commenting, project structure,
+    testing evidence\n\nUse web scraping to gather information from:\n- Main profile
+    page (https://github.com/{github_username})\n- Repository pages for analysis\n-
+    Individual repository README files\n- Contribution graphs and activity\n\nProvide
+    detailed analysis with specific examples and identify both strengths and areas
+    needing improvement."
+  expected_output: |-
+    A comprehensive GitHub profile analysis report in markdown format containing:
+    - Executive summary of profile strengths and weaknesses from HR perspective
+    - Detailed evaluation of each key area with specific examples
+    - Technical credibility assessment
+    - Professional presentation score
+    - Identified red flags or missing elements that could hurt candidacy
+  agent: github_profile_analyzer
+generate_profile_improvement_recommendations:
+  description: |-
+    Based on the GitHub profile analysis, create a strategic improvement plan to enhance the profile's appeal to HR teams and hiring managers. Focus on actionable recommendations that will:
+
+    1. **Immediate Impact Improvements**: Quick wins that can be implemented within days
+    2. **Medium-term Enhancements**: Project improvements and additions over 1-3 months
+    3. **Long-term Strategy**: Career positioning and skill development over 3-12 months
+    4. **Industry-Specific Adaptations**: Tailored suggestions based on target job roles
+    5. **Professional Branding**: How to present technical skills for maximum impact
+
+    Prioritize recommendations by impact vs. effort and provide specific implementation steps.
+  expected_output: |-
+    A strategic GitHub profile improvement plan in markdown format containing:
+    - Prioritized action items with estimated timeframes and impact levels
+    - Specific implementation steps for each recommendation
+    - Template examples for profile bio, repository descriptions, and README files
+    - Suggested projects or contributions that would strengthen the portfolio
+    - Metrics to track improvement success
+    - Industry benchmarks and examples of outstanding developer profiles
+  agent: career_development_advisor
+  context:
+  - analyze_github_profile
